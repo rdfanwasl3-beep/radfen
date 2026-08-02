@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>نظام إدارة مياه الآبار - مديرية الصفراء / آل عمار</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+  background: radial-gradient(circle at center, #0f2027, #203a43, #2c5364);
+  padding: 15px;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#app {
+  max-width: 600px;
+  width: 100%;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  padding: 25px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+  text-align: center;
+  color: #333;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.region-badge {
+  background: linear-gradient(135deg, #f39c12, #d35400);
+  color: white;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  display: inline-block;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 10px rgba(243, 156, 18, 0.3);
+}
+.logo-icon {
+  font-size: 55px;
+  margin-bottom: 5px;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+h1 {
+  font-size: 23px;
+  color: #0a2f44;
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+p.subtitle {
+  color: #555;
+  font-size: 13px;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+h2 {
+  color: #1a5276;
+  margin: 15px 0;
+  font-size: 19px;
+  text-align: right;
+  border-bottom: 2px solid #eef2f5;
+  padding-bottom: 8px;
+}
+.main-menu-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin: 15px 0;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+.btn-enter {
+  background: linear-gradient(135deg, #00b4db, #0083b0);
+  color: white;
+}
+.btn-enter:hover {
+  background: linear-gradient(135deg, #0083b0, #005f82);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 180, 219, 0.3);
+}
+.btn-exit {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: white;
+}
+.btn-exit:hover {
+  background: linear-gradient(135deg, #ff4b2b, #d9251e);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 65, 108, 0.3);
+}
+.btn-back {
+  background: #546e7a;
+  color: white;
+  padding: 9px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  float: right;
+  margin-bottom: 15px;
+  transition: 0.2s;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+.btn-back:hover {
+  background: #37474f;
+}
+.well-card {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 16px;
+  margin: 12px 0;
+  border-right: 6px solid #00b4db;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+  text-align: right;
+  transition: 0.2s;
+}
+.well-card:hover {
+  background: #e1f5fe;
+  transform: translateY(-2px);
+}
+.well-card strong {
+  font-size: 17px;
+  color: #0a2f44;
+}
+.subscriber-card {
+  background: #fff;
+  padding: 14px;
+  border-radius: 14px;
+  margin: 10px 0;
+  border: 1px solid #edf2f7;
+  border-right: 6px solid #2ecc71;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: right;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+.subscriber-card .info strong {
+  font-size: 15px;
+  color: #2c3e50;
+  display: block;
+  margin-bottom: 3px;
+}
+.badge {
+  background: #e8f8f5;
+  color: #27ae60;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  border: 1px solid #a3e4d7;
+}
+.phone-link {
+  color: #2980b9;
+  text-decoration: none;
+  font-weight: bold;
+}
+.screen {
+  display: none;
+}
+.screen.active {
+  display: block;
+}
+footer {
+  max-width: 600px;
+  width: 100%;
+  margin: 20px auto 0;
+  background: rgba(10, 47, 68, 0.95);
+  color: white;
+  text-align: center;
+  padding: 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  line-height: 1.6;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+footer .creators {
+  color: #4dd0e1;
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+footer .contact-info {
+  margin: 6px 0;
+  color: #e0f7fa;
+}
+footer .contact-info a {
+  color: #ffeb3b;
+  text-decoration: none;
+  font-weight: bold;
+  direction: ltr;
+  display: inline-block;
+}
+footer .rights {
+  color: #b0bec5;
+  font-size: 11px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 6px;
+  margin-top: 6px;
+}
+.clear-fix::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <!-- 1. الشاشة الرئيسية الفاخرة -->
+  <section id="homeScreen" class="screen active">
+    <div class="region-badge">📍 مديرية الصفراء / آل عمار</div>
+    <div class="logo-icon">⛲</div>
+    <h1>نظام إدارة مياه الآبار</h1>
+    <p class="subtitle">منصة رقمية متطورة لتنظيم وعرض جداول توزيع المياه للمحطات والمشتركين بكل دقة وسهولة</p>
+    
+    <div style="margin-top: 30px; padding: 0 10px;">
+      <button class="main-menu-btn btn-enter" onclick="showScreen('wellsScreen')">🚪 دخول النظام وجداول الآبار</button>
+      <button class="main-menu-btn btn-exit" onclick="exitApp()">❌ خروج</button>
+    </div>
+  </section>
+
+  <!-- 2. شاشة قائمة الآبار والمحطات المتاحة -->
+  <section id="wellsScreen" class="screen">
+    <div class="clear-fix">
+      <button class="btn-back" onclick="showScreen('homeScreen')">🔄 رجوع للرئيسية</button>
+    </div>
+    <h2>محطات الآبار المتاحة (آل عمار)</h2>
+    <div id="wellsList"></div>
+  </section>
+
+  <!-- 3. شاشة تفاصيل البئر والمشتركين -->
+  <section id="wellDetailsScreen" class="screen">
+    <div class="clear-fix">
+      <button class="btn-back" onclick="showScreen('wellsScreen')">🔄 رجوع للقائمة</button>
+    </div>
+    <h2 id="wellTitle" style="text-align: right;">تفاصيل البئر</h2>
+    <div id="subscribersList"></div>
+  </section>
+</div>
+
+<!-- تذييل التطبيق -->
+<footer>
+  <div class="creators">إعداد / ردفان واصل - حمزه العلوط - عبدالقادر العلوط[span_0](start_span)[span_0](end_span)</div>
+  <div class="contact-info">
+    للتواصل والاستفسار لإضافة بئر جديدة عليكم التواصل هنا: <br>
+    <a href="tel:+967780089412">+967 780 089 412</a>[span_1](start_span)[span_1](end_span)
+  </div>
+  <div class="rights">جميع الحقوق محفوظة © 2026[span_2](start_span)[span_2](end_span)</div>
+</footer>
+
+<script>
+const wellsData = [
+  {
+    id: 1,
+    name: "بئر آل عمار الرئيسي",
+    status: "يعمل بشكل طبيعي ✅",
+    subscribers: [
+      { name: "علي صالح العماري", phone: "771234567", share: "يوم كامل" },
+      { name: "محمد حسين القحومي", phone: "772345678", share: "نصف يوم" },
+      { name: "صالح أحمد العماري", phone: "773456789", share: "ربع يوم" }
+    ]
+  },
+  {
+    id: 2,
+    name: "بئر السلم والصفاء",
+    status: "يعمل بشكل طبيعي ✅",
+    subscribers: [
+      { name: "ناجي محسن العماري", phone: "774567890", share: "نصف يوم" },
+      { name: "يحيى علي العماري", phone: "775678901", share: "ربع يوم" }
+    ]
+  }
+];
+
+function showScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(scr => {
+    scr.classList.remove('active');
+  });
+  document.getElementById(screenId).classList.add('active');
+  if (screenId === 'wellsScreen') {
+    renderWells();
+  }
+}
+
+function exitApp() {
+  if (confirm("هل تريد إغلاق التطبيق؟")) {
+    window.close();
+    alert("يمكنك إغلاق الصفحة أو المتصفح الآن بأمان.");
+  }
+}
+
+function renderWells() {
+  const container = document.getElementById('wellsList');
+  container.innerHTML = '';
+  wellsData.forEach(well => {
+    const card = document.createElement('div');
+    card.className = 'well-card';
+    card.onclick = () => selectWell(well.id);
+    card.innerHTML = `
+      <div>
+        <strong>${well.name}</strong>
+        <span style="font-size:12px;color:#666;display:block;margin-top:4px;">
+          عدد المشتركين: ${well.subscribers.length} | الحالة: ${well.status}
+        </span>
+      </div>
+      <span style="color:#00b4db;font-weight:bold;font-size:14px;">فتح الجدول ⬅</span>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectWell(wellId) {
+  const well = wellsData.find(w => w.id === wellId);
+  if (!well) return;
+  showScreen('wellDetailsScreen');
+  document.getElementById('wellTitle').innerHTML = `⛲ ${well.name} <span style="font-size:13px;color:#555;display:block;margin-top:4px;font-weight:normal;">الحالة: ${well.status}</span>`;
+  const container = document.getElementById('subscribersList');
+  container.innerHTML = '';
+  well.subscribers.forEach((sub, index) => {
+    const card = document.createElement('div');
+    card.className = 'subscriber-card';
+    card.innerHTML = `
+      <div class="info">
+        <strong>${index + 1}. ${sub.name}</strong>
+        <span style="font-size:13px;color:#555;">
+          📞 <a href="tel:${sub.phone}" class="phone-link">${sub.phone}</a>
+        </span>
+      </div>
+      <div class="badge">
+        ${sub.share}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+</script>
+
+</body>
+</html>
+
